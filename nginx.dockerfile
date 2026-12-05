@@ -12,7 +12,7 @@ RUN apt-get update \
 
 COPY ./ ./
 
-RUN files/prebuild/write-version.sh
+RUN files/prebuild/write-version.sh || echo "versions: unknown" > /tmp/version.txt
 RUN files/prebuild/build-frontend.sh
 
 
