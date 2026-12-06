@@ -39,11 +39,8 @@ services:
       POSTGRES_DB: odk
   mail:
     image: "registry.gitlab.com/egos-tech/smtp:2.0.14"
-    volumes:
-      - ./files/mail/rsa.private:/etc/exim4/dkim.key.temp:ro
     environment:
       - MAILNAME=${DOMAIN}
-      - DKIM_KEY_PATH=/etc/exim4/dkim.key.temp
     restart: always
   service:
     build:
