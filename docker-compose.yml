@@ -46,7 +46,6 @@ services:
       - DKIM_KEY_PATH=/etc/exim4/dkim.key.temp
     restart: always
   service:
-  restart: "no"
     build:
       context: .
       dockerfile: service.dockerfile
@@ -140,6 +139,7 @@ services:
     image: 'ghcr.io/getodk/pyxform-http:v5.0.0'
     restart: always
   secrets:
+    restart: "no"
     volumes:
       - secrets:/etc/secrets
     build:
