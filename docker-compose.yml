@@ -23,6 +23,7 @@ services:
     # LEGACY PostgreSQL container.
     # This service upgrades from postgres 9.6 to 14.
     # The legacy name must be maintained to allow access to the anonymous volume.
+    restart: "no"
     build:
       context: .
       dockerfile: postgres-legacy.dockerfile
@@ -45,6 +46,7 @@ services:
       - DKIM_KEY_PATH=/etc/exim4/dkim.key.temp
     restart: always
   service:
+  restart: "no"
     build:
       context: .
       dockerfile: service.dockerfile
